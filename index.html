@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
 
     <title>Invitación de Matrimonio</title>
 
@@ -24,6 +28,7 @@
     </audio>
 
     <main id="invitation">
+
         <img
             src="assets/invitacion.png"
             alt="Invitación de matrimonio"
@@ -49,29 +54,32 @@
         <button
             class="btn gift"
             type="button"
-            aria-label="Ver datos para apoyar nuestro viaje">
+            aria-label="Copiar datos bancarios">
         </button>
+
     </main>
 
-    <div class="modal-actions">
-
-        <button id="copy">Copiar datos</button>
-
-        <button id="close">Cerrar</button>
-
-    </div>
+    <button
+        id="downloadButton"
+        type="button"
+        title="Descargar invitación"
+        aria-label="Descargar invitación">
+        📥
+    </button>
 
     <button
         id="musicButton"
         type="button"
+        title="Pausar o reproducir música"
         aria-label="Reproducir música">
         ▶
     </button>
 
-    <button id="downloadButton" title="Descargar invitación">
-    📥
-    </button>
+    <div id="toast" role="status" aria-live="polite">
+        Datos copiados ✓
+    </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>

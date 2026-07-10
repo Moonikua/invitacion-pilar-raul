@@ -1,176 +1,74 @@
-body{
-
-margin:0;
-
-background:#F8F2F2;
-
-font-family:sans-serif;
-
-overflow-x:hidden;
-
+* {
+    box-sizing: border-box;
 }
 
-#cover{
-
-position:fixed;
-
-width:100%;
-
-height:100%;
-
-background:white;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-z-index:99;
-
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
 }
 
-#openButton{
-
-background:none;
-
-border:none;
-
-cursor:pointer;
-
-font-size:24px;
-
+body {
+    background: #f8f1f2;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
 
-#invitation{
+/* Pantalla inicial */
 
-display:none;
+#cover {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
 
-position:relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-max-width:700px;
-
-margin:auto;
-
+    background: #fffaf9;
 }
 
-#invitation img{
+#openButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 
-width:100%;
+    padding: 20px;
 
-display:block;
+    border: none;
+    background: transparent;
 
+    cursor: pointer;
 }
 
-.btn{
+#openButton h2 {
+    margin: 0;
 
-position:absolute;
-
-display:block;
-
+    color: #222;
+    font-size: clamp(22px, 5vw, 34px);
+    text-align: center;
 }
 
-.whatsapp{
-
-left:8%;
-
-bottom:3.7%;
-
-width:25%;
-
-height:5.2%;
-
+.cover-icon {
+    font-size: 40px;
 }
 
-.maps{
-
-left:37%;
-
-bottom:3.7%;
-
-width:25%;
-
-height:5.2%;
-
-}
-
-.gift{
-
-left:66%;
-
-bottom:3.7%;
-
-width:25%;
-
-height:5.2%;
-
-background:transparent;
-
-border:none;
-
-cursor:pointer;
-
-}
-
-#musicButton{
-
-position:fixed;
-
-right:20px;
-
-bottom:20px;
-
-width:55px;
-
-height:55px;
-
-border-radius:50%;
-
-font-size:24px;
-
-}
-
-#giftModal{
-
-display:none;
-
-position:fixed;
-
-width:100%;
-
-height:100%;
-
-background:#0008;
-
-top:0;
-
-left:0;
-
-justify-content:center;
-
-align-items:center;
-
-}
-
-.card{
-
-background:white;
-
-padding:30px;
-
-border-radius:15px;
-
-max-width:400px;
-
-}
+/* Invitación */
 
 #invitation {
-    display: none;
     position: relative;
+
+    display: none;
+
+    width: 100%;
     max-width: 700px;
-    margin: auto;
+    margin: 0 auto;
+
     opacity: 0;
     transform: translateY(12px);
+
     transition:
         opacity 0.8s ease,
         transform 0.8s ease;
@@ -181,94 +79,165 @@ max-width:400px;
     transform: translateY(0);
 }
 
-#downloadButton{
-    position:fixed;
-    left:20px;
-    bottom:20px;
-    width:55px;
-    height:55px;
-    border:none;
-    border-radius:50%;
-    background:#ffffffdd;
-    backdrop-filter:blur(8px);
-    box-shadow:0 4px 12px rgba(0,0,0,.2);
-    cursor:pointer;
-    font-size:24px;
-    transition:.25s;
-    z-index:999;
+#invitation img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    user-select: none;
 }
 
-#downloadButton:hover{
-    transform:scale(1.08);
+/* Zonas transparentes sobre los botones de la imagen */
+
+.btn {
+    position: absolute;
+    z-index: 10;
+
+    display: block;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.card{
+.whatsapp {
+    left: 7%;
+    bottom: 4.4%;
 
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    max-width:380px;
-    width:90%;
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
-
+    width: 27%;
+    height: 5.2%;
 }
 
-.card h2{
+.maps {
+    left: 36.5%;
+    bottom: 4.4%;
 
-    text-align:center;
-    margin-top:0;
-    color:#C75B7A;
-
+    width: 27%;
+    height: 5.2%;
 }
 
-.card p{
+.gift {
+    left: 66%;
+    bottom: 4.4%;
 
-    line-height:1.5;
-
+    width: 27%;
+    height: 5.2%;
 }
 
-.modal-actions{
+/* Botones flotantes */
 
-    display:flex;
-    gap:10px;
-    margin-top:25px;
+#musicButton,
+#downloadButton {
+    position: fixed;
+    bottom: 18px;
+    z-index: 5000;
 
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 0;
+
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-.modal-actions button{
-
-    flex:1;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:16px;
-    font-weight:bold;
-    transition:.25s;
-
+#musicButton {
+    right: 18px;
 }
 
-#copy{
-
-    background:#C75B7A;
-    color:white;
-
+#downloadButton {
+    left: 18px;
 }
 
-#copy:hover{
-
-    background:#b44f6b;
-
+#musicButton:hover,
+#downloadButton:hover {
+    transform: scale(1.08);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.28);
 }
 
-#close{
-
-    background:#e5e5e5;
-
+#musicButton:active,
+#downloadButton:active {
+    transform: scale(0.94);
 }
 
-#close:hover{
+/* Toast */
 
-    background:#d5d5d5;
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 85px;
+    z-index: 10000;
 
+    padding: 13px 22px;
+
+    border-radius: 30px;
+
+    background: rgba(35, 35, 35, 0.94);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translate(-50%, 20px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+
+    white-space: nowrap;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+    #musicButton,
+    #downloadButton {
+        bottom: 12px;
+
+        width: 46px;
+        height: 46px;
+
+        font-size: 20px;
+    }
+
+    #musicButton {
+        right: 12px;
+    }
+
+    #downloadButton {
+        left: 12px;
+    }
+
+    #toast {
+        bottom: 70px;
+    }
 }
