@@ -124,3 +124,17 @@ music.addEventListener("play", () => {
     musicButton.textContent = "⏸";
     musicButton.setAttribute("aria-label", "Pausar música");
 });
+
+const downloadButton = document.getElementById("downloadButton");
+
+downloadButton.addEventListener("click", () => {
+
+    const link = document.createElement("a");
+
+    link.href = "assets/invitacion.png";
+
+    link.download = "Invitacion_Pilar_Raul.png";
+
+    link.click();
+
+});
