@@ -21,8 +21,7 @@ whatsappButton.rel = "noopener noreferrer";
 
 // Enlace de ubicación en Waze
 mapsButton.href =
-    "https://ul.waze.com/ul?ll=-39.23591795%2C-72.67251134&navigate=yes&zoom=17&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location";
-
+"https://waze.com/ul?ll=-33.43784,-70.64082&navigate=yes";
 mapsButton.target = "_blank";
 mapsButton.rel = "noopener noreferrer";
 
