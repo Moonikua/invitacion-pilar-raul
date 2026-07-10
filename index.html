@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Invitación de Matrimonio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="cover">
+        <button id="openButton" type="button">
+            <span class="cover-icon">💍</span>
+            <h2>Toca para abrir la invitación</h2>
+        </button>
+    </div>
+
+    <audio id="music" loop preload="auto">
+        <source src="assets/musica.mp3" type="audio/mpeg">
+        Tu navegador no permite reproducir audio.
+    </audio>
+
+    <main id="invitation">
+        <img
+            src="assets/invitacion.png"
+            alt="Invitación de matrimonio"
+            draggable="false"
+        >
+
+        <a
+            class="btn whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Confirmar asistencia por WhatsApp">
+        </a>
+
+        <a
+            class="btn maps"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir ubicación en Waze">
+        </a>
+
+        <button
+            class="btn gift"
+            type="button"
+            aria-label="Ver datos para apoyar nuestro viaje">
+        </button>
+    </main>
+
+    <div id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+        <div class="card">
+            <h2 id="giftTitle">Apoya nuestro viaje ❤️</h2>
+
+            <p>
+                <strong>Banco:</strong><br>
+                Nombre del banco
+            </p>
+
+            <p>
+                <strong>Tipo de cuenta:</strong><br>
+                Cuenta corriente
+            </p>
+
+            <p>
+                <strong>Número de cuenta:</strong><br>
+                000000000
+            </p>
+
+            <p>
+                <strong>Titular:</strong><br>
+                Nombre del titular
+            </p>
+
+            <p>
+                <strong>RUT:</strong><br>
+                00.000.000-0
+            </p>
+
+            <div class="modal-actions">
+                <button id="copy" type="button">Copiar datos</button>
+                <button id="close" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <button
+        id="musicButton"
+        type="button"
+        aria-label="Reproducir música">
+        ▶
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
