@@ -73,12 +73,12 @@ document.addEventListener("keydown", (event) => {
 
 // Datos bancarios
 const bankDetails = `
-Banco:
-Tipo de cuenta:
-Número de cuenta:
-Titular:
-RUT:
-Correo:
+Banco: BCI
+Tipo de cuenta: Cuenta Corriente
+Número de cuenta: 70363005
+Titular: Pilar Carrasco Muñoz
+RUT: 15.467.935-9
+Correo: Valdesvillaseca@gmail.com
 `.trim();
 
 // Copiar datos bancarios
